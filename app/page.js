@@ -77,6 +77,71 @@ export default function HomePage() {
   return (
     <>
       <section className="hero">
+        <div className="hero-art hero-art-left" aria-hidden="true">
+          <svg
+            viewBox="0 0 240 210"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <rect x="26" y="150" width="188" height="26" rx="5" />
+            <path d="M48 150v26" opacity="0.5" />
+            <path d="M192 156h12M192 160h12M192 164h12" opacity="0.5" />
+            <g transform="rotate(-2 120 128)">
+              <rect x="40" y="124" width="164" height="26" rx="5" />
+              <path d="M60 124v26" opacity="0.5" />
+              <path d="M176 130h12M176 134h12M176 138h12" opacity="0.5" />
+            </g>
+            <g transform="rotate(1.5 120 98)">
+              <rect x="52" y="92" width="144" height="30" rx="5" />
+              <path d="M70 92v30" opacity="0.5" />
+              <path d="M94 102h64M94 110h44" opacity="0.6" />
+            </g>
+            <path d="M178 92h28v36a6 6 0 0 1-6 6h-16a6 6 0 0 1-6-6z" />
+            <path d="M185 92V82h14v10" />
+            <path d="M184 126h16" opacity="0.5" />
+            <path d="M190 82C176 64 168 44 172 24c20 6 34 24 34 44-6 6-10 10-16 14z" />
+            <path d="M190 82c-8-12-14-24-16-40" opacity="0.6" />
+            <path
+              d="M40 54l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"
+              opacity="0.7"
+            />
+            <circle cx="70" cy="36" r="3" opacity="0.6" />
+            <circle cx="32" cy="106" r="2.5" opacity="0.5" />
+          </svg>
+        </div>
+
+        <div className="hero-art hero-art-right" aria-hidden="true">
+          <svg
+            viewBox="0 0 240 210"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M120 160c-18-10-42-14-66-12v-72c24-2 48 2 66 12 18-10 42-14 66-12v72c-24-2-48 2-66 12z" />
+            <path d="M120 88v72" />
+            <path d="M70 96c14 0 26 3 36 8M70 112c14 0 26 3 36 8M70 128c14 0 26 3 36 8" opacity="0.55" />
+            <path d="M170 96c-14 0-26 3-36 8M170 112c-14 0-26 3-36 8M170 128c-14 0-26 3-36 8" opacity="0.55" />
+            <g transform="rotate(-32 150 118)">
+              <rect x="92" y="112" width="80" height="12" rx="3" />
+              <path d="M172 112l16 6-16 6z" />
+              <path d="M104 112v12" opacity="0.5" />
+            </g>
+            <path d="M196 62c14-8 26-6 34 2-10 10-22 12-34 6z" opacity="0.7" />
+            <path d="M198 66c10 0 20 2 30 8" opacity="0.4" />
+            <path d="M34 66c-8-10-6-22 2-30 10 8 12 20 6 30z" opacity="0.6" />
+            <path
+              d="M60 150l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"
+              opacity="0.6"
+            />
+            <circle cx="210" cy="132" r="3" opacity="0.5" />
+          </svg>
+        </div>
+
         <div className="hero-content">
           <p className="hero-eyebrow">আগামীর চিন্তাধারা</p>
           <h1>{site.name}</h1>

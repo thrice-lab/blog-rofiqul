@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import PageHero from "@/components/PageHero";
 
 const initialForm = { name: "", email: "", subject: "", message: "" };
 
@@ -39,38 +38,69 @@ export default function ContactPage() {
 
   return (
     <>
-      <PageHero
-        label="যোগাযোগ"
-        title="যোগাযোগ"
-        description="গ্রন্থ, প্রবন্ধ বা যেকোনো আলোচনার জন্য বার্তা পাঠান।"
-      />
+      <section className="section contact-section">
+        <div className="contact-intro">
+          <h2 className="section-title">মতবিনিময় ও পরামর্শের জন্য স্বাগতম</h2>
+          <p>
+            আমার সংকলিত গ্রন্থসমূহ, প্রবন্ধ ও ভাবনাধর্মী যেকোনো বিষয়ে আপনার সুচিন্তিত মতামত, গঠনমূলক সমালোচনা,
+            কিংবা জিজ্ঞাসা থাকলে নিঃসংকোচে যোগাযোগ করতে পারেন। পাঠকের ভাবনা ও
+            প্রতিক্রিয়াই আমার আগামী দিনের পথচলা ও সত্যানুসন্ধানের মূল অনুপ্রেরণা।
+          </p>
+        </div>
 
-      <section className="section">
         <div className="contact-layout">
           <div className="contact-info">
             <div className="info-card">
-              <div className="feature-icon" style={{ marginBottom: "16px" }}>
-                ✉️
-              </div>
-              <h3>ইমেইল</h3>
-              <p>যোগাযোগের ইমেইল ঠিকানা শীঘ্রই যুক্ত করা হবে।</p>
+              <h3>সরাসরি যোগাযোগের মাধ্যম</h3>
+              <ul className="contact-list">
+                <li>
+                  <span>সংকলক</span>
+                  কৃষিবিদ মোহাম্মদ রফিকুল ইসলাম
+                </li>
+                <li>
+                  <span>ইমেইল</span>
+                  <a href="mailto:mohammadrafiqulislam@gmail.com">
+                    mohammadrafiqulislam@gmail.com
+                  </a>
+                  , <a href="mailto:riqulislam@yahoo.com">riqulislam@yahoo.com</a>
+                </li>
+                <li>
+                  <span>মোবাইল / হোয়াটসঅ্যাপ</span>
+                  <a href="tel:+8801734400051">+৮৮০১৭৩৪৪০০০৫১</a>,{" "}
+                  <a href="tel:+8801568746410">+৮৮০১৫৬৮৭৪৬৪১০</a>
+                </li>
+                <li>
+                  <span>বর্তমান অবস্থান</span>
+                  পবিত্র সুপার মার্কেট, দরিচার আনি বাজার, মুক্তাগাছা, ময়মনসিংহ, বাংলাদেশ।
+                </li>
+                <li>
+                  <span>স্থায়ী নিবাস</span>
+                  গ্রাম-বরুংকা, উপজেলা-মোহনগঞ্জ, জেলা-নেত্রকোনা, বাংলাদেশ।
+                </li>
+              </ul>
             </div>
             <div className="info-card">
-              <div className="feature-icon" style={{ marginBottom: "16px" }}>
-                📍
-              </div>
-              <h3>ঠিকানা</h3>
-              <p>বিস্তারিত ঠিকানা ও যোগাযোগের তথ্য এখানে প্রকাশ করা হবে।</p>
-            </div>
-            <div className="info-card">
-              <div className="feature-icon" style={{ marginBottom: "16px" }}>
-                🕊️
-              </div>
-              <h3>আলোচনার আমন্ত্রণ</h3>
+              <h3>সামাজিক যোগাযোগ মাধ্যম</h3>
               <p>
-                পাঠচক্র, প্রকাশনা উৎসব বা বিষয়ভিত্তিক সংলাপের প্রস্তাব নিয়ে
-                বার্তা পাঠাতে পারেন।
+                নিয়মিত লেখা, প্রবন্ধের অংশবিশেষ এবং নতুন প্রকাশনার আপডেট পেতে
+                নিচের মাধ্যমগুলোতে যুক্ত থাকুন।
               </p>
+              <ul className="contact-list">
+                <li>
+                  <span>ফেসবুক</span>
+                  Rafiqul Islam
+                </li>
+                <li>
+                  <span>লিংকডইন</span>
+                  <a
+                    href="https://www.kbdmrafiqulislam.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    www.kbdmrafiqulislam.com
+                  </a>
+                </li>
+              </ul>
             </div>
           </div>
 
@@ -140,6 +170,11 @@ export default function ContactPage() {
                 <button type="submit" className="btn submit-btn">
                   বার্তা পাঠান
                 </button>
+                <p className="form-note">
+                  যেকোনো পরামর্শ, বই সংগ্রহ বা সত্যানুসন্ধান সংক্রান্ত আলোচনার
+                  জন্য নিচের ফরমটি পূরণ করে বার্তা পাঠাতে পারেন। আমি যত দ্রুত
+                  সম্ভব আপনার সাথে যোগাযোগ করার চেষ্টা করব।
+                </p>
               </form>
             )}
           </div>
