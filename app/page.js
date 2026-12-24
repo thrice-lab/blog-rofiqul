@@ -1,115 +1,75 @@
 import Link from "next/link";
-import ContentScroller from "@/components/ContentScroller";
-import CallToAction from "@/components/CallToAction";
 import { site } from "@/data/site";
 
-const features = [
+const compilations = [
   {
-    icon: "👤",
-    title: "সংকলক পরিচিতি",
-    description:
-      "কাজের পেছনের মানুষকে জানুন — পটভূমি, অভিজ্ঞতা এবং প্রতিটি সংকলনের অনুপ্রেরণা।",
-    href: "/about",
+    icon: "📖",
+    title: "চিার মুক্তাঙ্গনে কুরআন",
+    description: "দার্শনিক, বৈজ্ঞানিক ও মুক্তচিন্তামূলক সংকলন",
+    background: "linear-gradient(135deg,#0f4c3a,#1a7a4c)",
   },
   {
-    icon: "✊",
-    title: "সংকলনের উদ্দেশ্য",
-    description:
-      "জ্ঞান ছড়িয়ে দেওয়া, সচেতনতা তৈরি করা এবং ইতিবাচক সামাজিক আলোচনার সুযোগ করে দেওয়া।",
-    href: "/about",
-  },
-  {
-    icon: "📚",
-    title: "সৃজনশীল কাজ",
-    description:
-      "সংকলিত গ্রন্থ, প্রবন্ধ, ভাবনা ও মাল্টিমিডিয়া উপকরণ অন্বেষণ করুন এক জায়গায়।",
-    href: "/books",
-  },
-];
-
-const latestEssays = [
-  {
-    icon: "📜",
-    category: "প্রবন্ধ",
-    year: "২০২৫",
-    title: "পরিবর্তনের সময়ে ধারণার শক্তি",
-    description:
-      "চিন্তাশীল লেখা কীভাবে সমাজের দৃষ্টিভঙ্গি বদলাতে এবং নতুন প্রশ্ন তুলতে পারে তার অন্বেষণ।",
+    icon: "✨",
+    title: "সৃষ্টিতেই স্রষ্টা, বাইরে নয়",
+    description: "সমগ্র অস্তিত্বের স্বরূপ ও স্রষ্টার ধারণা",
+    background: "linear-gradient(135deg,#1a3a2a,#2d5a45)",
   },
   {
     icon: "🕊️",
-    category: "ভাবনা",
-    year: "২০২৪",
-    title: "জটিল আখ্যান বোঝা",
-    description:
-      "স্তরযুক্ত ঘটনা ও অভিজ্ঞতা কীভাবে সামাজিক ও ঐতিহাসিক প্রসঙ্গ বুঝতে সাহায্য করে।",
+    title: "আচারসিদ্ধ ধর্ম, সাম্প্রদায়িকতা এবং বিপন্ন মানবিকতা",
+    description: "",
+    background: "linear-gradient(135deg,#2a1a3a,#4a2d5a)",
   },
   {
-    icon: "🌍",
-    category: "সমাজ ও কৃষি",
-    year: "২০২৪",
-    title: "মাটি, মানুষ ও সম্প্রদায়",
-    description:
-      "গ্রামীণ জীবন ও কৃষির সঙ্গে যুক্ত গল্প কীভাবে সচেতনতা ও গঠনমূলক সংলাপ তৈরি করে।",
+    icon: "⚖️",
+    title: "মুসলমানদের হাতে আল্লাহ, নবী-রাসুল ও কুরআন অবমাননা",
+    description: "",
+    background: "linear-gradient(135deg,#3a1a1a,#5a2d2d)",
+  },
+  {
+    icon: "💭",
+    title: "নাস্তিকতার অবৈতনিক অনুঘটক",
+    description: "ধর্ম, সমাজ, মানবতা ও যৌক্তিকতার টানাপোড়েন",
+    background: "linear-gradient(135deg,#3d2e0b,#6b5218)",
+  },
+  {
+    icon: "🌾",
+    title: "কর্মফল: জীবনের অব্যর্থ বিচারক",
+    description: "",
+    background: "linear-gradient(135deg,#0b3d2e,#1a5c43)",
   },
 ];
 
-const featuredWorks = [
+const selectedEssays = [
   {
-    badge: "গ্রন্থ",
-    cover: "কৃষি, মাটি\nও মানুষ",
-    title: "কৃষি, মাটি ও মানুষ",
-    type: "প্রবন্ধসংগ্রহ",
-    background: "linear-gradient(160deg,#0b3d2e,#1a5c43)",
+    icon: "⚖️",
+    title: "বিজ্ঞান বনাম ধর্ম: আসলেই কি কোনো বিরোধ আছে?",
+    background: "linear-gradient(135deg,#0f4c3a,#1a7a4c)",
   },
   {
-    badge: "গ্রন্থ",
-    cover: "গ্রামীণ জীবনের\nচিত্র",
-    title: "গ্রামীণ জীবনের চিত্র",
-    type: "ভাবনা ও অভিজ্ঞতা",
-    background: "linear-gradient(160deg,#1a3a2a,#2d5a45)",
+    icon: "🌱",
+    title: "পদ্ধতিগতভাবে সমাজে কল্যাণকর চিন্তার প্রতিফলন ঘটার উপায়",
+    background: "linear-gradient(135deg,#1a3a2a,#2d5a45)",
   },
   {
-    badge: "প্রবন্ধ",
-    cover: "পরিবর্তনের\nসময়ে",
-    title: "পরিবর্তনের সময়ে ধারণার শক্তি",
-    type: "প্রবন্ধ",
-    background: "linear-gradient(160deg,#2a1a3a,#4a2d5a)",
+    icon: "💨",
+    title: "অসম প্রতিযোগিতা ও তুলনার বিষবাষ্প",
+    background: "linear-gradient(135deg,#2a1a3a,#4a2d5a)",
   },
   {
-    badge: "গ্রন্থ",
-    cover: "ইতিহাসের\nছায়ায়",
-    title: "ইতিহাসের ছায়ায়",
-    type: "ঐতিহাসিক অন্বেষণ",
-    background: "linear-gradient(160deg,#3a1a1a,#5a2d2d)",
+    icon: "🧠",
+    title: "মুক্তচিন্তা ও অন্ধ আনুগত্য: মননশীলতার সংকট ও উত্তরণ",
+    background: "linear-gradient(135deg,#3a1a1a,#5a2d2d)",
   },
   {
-    badge: "প্রবন্ধ",
-    cover: "জটিল আখ্যান\nবোঝা",
-    title: "জটিল আখ্যান বোঝা",
-    type: "ভাবনা",
-    background: "linear-gradient(160deg,#3d2e0b,#6b5218)",
+    icon: "🔬",
+    title: "নাস্তিকতা: জ্ঞানের বিবর্তন ও সত্য সন্ধানের জৈবিক-মনস্তাত্ত্বিক প্রক্রিয়া",
+    background: "linear-gradient(135deg,#3d2e0b,#6b5218)",
   },
   {
-    badge: "মাল্টিমিডিয়া",
-    cover: "চিত্র ও\nস্মৃতি",
-    title: "চিত্র ও স্মৃতি",
-    type: "ছবি সংগ্রহ",
-    background: "linear-gradient(160deg,#1a2a4a,#2d3d6a)",
-  },
-  {
-    badge: "গ্রন্থ",
-    cover: "সম্প্রদায়ে\nপৌঁছানো গল্প",
-    title: "সম্প্রদায়ে পৌঁছানো গল্প",
-    type: "সংকলন",
-    background: "linear-gradient(160deg,#4a2a1a,#6a3d2d)",
-  },
-  {
-    badge: "প্রবন্ধ",
-    cover: "মাটি, মানুষ\nও সম্প্রদায়",
-    title: "মাটি, মানুষ ও সম্প্রদায়",
-    type: "প্রবন্ধ",
-    background: "linear-gradient(160deg,#2a3a1a,#4a5a2d)",
+    icon: "🕊️",
+    title: "ধারণাগত বিশ্বাস বনাম কার্যে পরিণত বিশ্বাস",
+    background: "linear-gradient(135deg,#0b3d2e,#1a5c43)",
   },
 ];
 
@@ -164,53 +124,68 @@ export default function HomePage() {
       </section>
 
       <section className="section">
-        <p className="section-label">আবিষ্কার</p>
-        <h2 className="section-title">সংকলক সম্পর্কে</h2>
-        <div className="features">
-          {features.map((feature) => (
-            <div className="feature-card" key={feature.title}>
-              <div className="feature-icon">{feature.icon}</div>
-              <h3>{feature.title}</h3>
-              <p>{feature.description}</p>
-              <Link href={feature.href} className="link-arrow">
-                আরও পড়ুন →
-              </Link>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="section">
-        <p className="section-label">আর্কাইভ থেকে</p>
-        <h2 className="section-title">সাম্প্রতিক প্রবন্ধ</h2>
+        <p className="section-label">সংকলন</p>
+        <h2 className="section-title">উল্লেখযোগ্য সংকলিত গ্রন্থসমূহ</h2>
         <div className="articles-grid">
-          {latestEssays.map((essay) => (
-            <article className="article-card" key={essay.title}>
-              <div className="article-img">{essay.icon}</div>
+          {compilations.map((item) => (
+            <article className="article-card" key={item.title}>
+              <div
+                className="article-img"
+                style={{ background: item.background }}
+              >
+                {item.icon}
+              </div>
               <div className="article-body">
-                <div className="article-meta">
-                  <span>{essay.category}</span>
-                  <span>•</span>
-                  <span>{essay.year}</span>
-                </div>
-                <h3>{essay.title}</h3>
-                <p>{essay.description}</p>
-                <Link href="/essays" className="link-arrow">
-                  প্রবন্ধ পড়ুন →
-                </Link>
+                <h3>{item.title}</h3>
+                {item.description && <p>{item.description}</p>}
               </div>
             </article>
           ))}
         </div>
-      </section>
-
-      <section className="content-section">
-        <div className="section">
-          <ContentScroller items={featuredWorks} />
+        <div className="section-more">
+          <Link href="/books" className="link-arrow">
+            বিস্তারিত পড়ুন →
+          </Link>
         </div>
       </section>
 
-      <CallToAction />
+      <section className="section">
+        <p className="section-label">লেখা ও ভাবনা</p>
+        <h2 className="section-title">নির্বাচিত প্রবন্ধ ও ভাবনা</h2>
+        <div className="articles-grid">
+          {selectedEssays.map((essay) => (
+            <article className="article-card" key={essay.title}>
+              <div
+                className="article-img"
+                style={{ background: essay.background }}
+              >
+                {essay.icon}
+              </div>
+              <div className="article-body">
+                <h3>{essay.title}</h3>
+              </div>
+            </article>
+          ))}
+        </div>
+        <div className="section-more">
+          <Link href="/essays" className="link-arrow">
+            বিস্তারিত পড়ুন →
+          </Link>
+        </div>
+      </section>
+
+      <section className="quote-section">
+        <div className="quote-inner">
+          <p className="quote-mark">“</p>
+          <h2>সংকলকের বাণী</h2>
+          <blockquote>
+            একটি ভালো সংকলন কেবল কিছু লেখার সমষ্টি নয়, বরং এটি একটি নির্দিষ্ট
+            সময়ের চিন্তার দলিল যার মাধ্যমে পাঠকের সামনে এমন কিছু উপাদান তুলে ধরা
+            হয়, যা তাঁদের নতুন করে ভাবতে শেখাবে এবং প্রশ্ন করতে উদ্বুদ্ধ করবে
+          </blockquote>
+          <p className="quote-author">- {site.name}</p>
+        </div>
+      </section>
     </>
   );
 }

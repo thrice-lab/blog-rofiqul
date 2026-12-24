@@ -439,6 +439,11 @@ img {
   margin-top: 4px;
 }
 
+.section-more {
+  text-align: right;
+  margin-top: 24px;
+}
+
 /* ========== SECTIONS ========== */
 .section {
   max-width: 1180px;
@@ -1079,6 +1084,55 @@ img {
 .form-success p {
   color: var(--text-muted);
   margin-bottom: 24px;
+}
+
+/* ========== QUOTE ========== */
+.quote-section {
+  background: var(--green-100);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+  padding: 80px 24px;
+  transition: background 0.35s ease, border-color 0.35s ease;
+}
+
+.quote-inner {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.quote-mark {
+  font-family: Georgia, serif;
+  font-size: 4rem;
+  line-height: 0.8;
+  color: var(--green-600);
+  opacity: 0.4;
+  margin-bottom: 8px;
+}
+
+.quote-section h2 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--green-700);
+  margin-bottom: 24px;
+}
+
+.quote-section blockquote {
+  font-family: var(--font-heading), "Noto Serif Bengali", Georgia, serif;
+  font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.8;
+  color: var(--green-900);
+  margin-bottom: 28px;
+}
+
+.quote-author {
+  display: inline-block;
+  padding-top: 18px;
+  border-top: 2px solid var(--green-600);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--green-800);
 }
 
 /* ========== CTA ========== */
