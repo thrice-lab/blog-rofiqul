@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Author Blog — UI Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root, [data-theme="light"] {
+      --green-900: #0b3d2e;
+      --green-800: #0f4c3a;
+      --green-700: #166534;
+      --green-600: #1a7a4c;
+      --green-100: #e8f5ef;
+      --cream: #f8f6f1;
+      --white: #ffffff;
+      --text: #1a1a1a;
+      --text-muted: #5c5c5c;
+      --border: #e5e2db;
+      --shadow: 0 10px 40px rgba(11, 61, 46, 0.08);
+      --radius: 14px;
+      --header-bg: rgba(248, 246, 241, 0.92);
+      --card-bg: #ffffff;
+      --section-bg: #ffffff;
+      --hero-grad: linear-gradient(135deg, #0b3d2e 0%, #145c43 40%, #0f4c3a 100%);
+      --footer-bg: #0a2e22;
+      --scroller-fade: linear-gradient(to right, #ffffff 0%, transparent 100%);
+      --scroller-fade-r: linear-gradient(to left, #ffffff 0%, transparent 100%);
+      --thumb-shadow: 0 12px 32px rgba(0,0,0,0.14);
+    }
+
+    [data-theme="dark"] {
+      --green-900: #e8f5ef;
+      --green-800: #b8e0c8;
+      --green-700: #7dcca0;
+      --green-600: #4ade80;
+      --green-100: #1a3d2e;
+      --cream: #0f1412;
+      --white: #1a211e;
+      --text: #e8f0eb;
+      --text-muted: #9cb0a4;
+      --border: #2a3530;
+      --shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+      --header-bg: rgba(15, 20, 18, 0.92);
+      --card-bg: #1a211e;
+      --section-bg: #141a17;
+      --hero-grad: linear-gradient(135deg, #061a12 0%, #0d2e22 40%, #0a241a 100%);
+      --footer-bg: #050a08;
+      --scroller-fade: linear-gradient(to right, #141a17 0%, transparent 100%);
+      --scroller-fade-r: linear-gradient(to left, #141a17 0%, transparent 100%);
+      --thumb-shadow: 0 12px 32px rgba(0,0,0,0.45);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: var(--text);
+      background: var(--cream);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    a { text-decoration: none; color: inherit; transition: color 0.2s ease; }
+    img { max-width: 100%; display: block; }
+
+    /* ========== HEADER ========== */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.35s ease, border-color 0.35s ease;
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--green-900);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .nav a:hover,
+    .nav a.active { color: var(--green-800); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      height: 38px;
+      min-width: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      cursor: pointer;
+      background: var(--card-bg);
+      transition: all 0.2s ease;
+      font-size: 0.8rem;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      padding: 0;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--green-600);
+      color: var(--green-800);
+      transform: translateY(-1px);
+    }
+
+    .lang-btn {
+      width: auto;
+      padding: 0 14px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--green-900);
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      position: relative;
+      height: 520px;
+      background: var(--hero-grad);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      transition: background 0.35s ease;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(255,255,255,0.04) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(255,255,255,0.03) 0%, transparent 40%);
+      opacity: 0.7;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      padding: 0 24px;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      opacity: 0.75;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 4.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      opacity: 0.85;
+      font-weight: 400;
+      margin-bottom: 36px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: none;
+    }
+
+    .btn-primary {
+      background: white;
+      color: #0b3d2e;
+    }
+
+    .btn-primary:hover {
+      background: #e8f5ef;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: white;
+      border: 1.5px solid rgba(255,255,255,0.4);
+    }
+
+    .btn-outline:hover {
+      border-color: white;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ========== INTRO ========== */
+    .intro-wrap {
+      max-width: 1180px;
+      margin: -70px auto 0;
+      padding: 0 24px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .intro-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 48px 56px;
+      text-align: center;
+      border: 1px solid var(--border);
+      transition: background 0.35s ease, border-color 0.35s ease;
+    }
+
+    .intro-card p {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto 12px;
+    }
+
+    .intro-card h2 {
+      font-size: 1.65rem;
+      color: var(--green-900);
+      margin-bottom: 8px;
+    }
+
+    /* ========== SECTIONS ========== */
+    .section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 80px 24px;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--green-600);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      color: var(--green-900);
+      margin-bottom: 48px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .feature-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 36px 32px;
+      border: 1px solid var(--border);
+      transition: all 0.25s ease;
+    }
+
+    .feature-card:hover {
+      border-color: var(--green-600);
+      box-shadow: 0 12px 32px rgba(11, 61, 46, 0.1);
+      transform: translateY(-4px);
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--green-100);
+      color: var(--green-800);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      margin-bottom: 20px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+      color: var(--green-900);
+    }
+
+    .feature-card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .link-arrow {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--green-700);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .link-arrow:hover { color: var(--green-900); }
+
+    /* ========== ARTICLES ========== */
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .article-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: all 0.25s ease;
+    }
+
+    .article-card:hover {
+      box-shadow: var(--shadow);
+      transform: translateY(-3px);
+    }
+
+    .article-img {
+      height: 180px;
+      background: linear-gradient(135deg, #0f4c3a, #1a7a4c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 2.5rem;
+      opacity: 0.9;
+    }
+
+    .article-body { padding: 24px; }
+
+    .article-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      gap: 12px;
+    }
+
+    .article-body h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      color: var(--green-900);
+    }
+
+    .article-body p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    /* ========== PREMIUM SCROLLER ========== */
+    .content-section {
+      background: var(--section-bg);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.35s ease, border-color 0.35s ease;
+      overflow: hidden;
+    }
+
+    .scroller-wrap {
+      position: relative;
+    }
+
+    .scroller-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 40px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .scroller-header .section-title { margin-bottom: 0; }
+
+    .scroller-nav {
+      display: flex;
+      gap: 12px;
+    }
+
+    .scroll-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: none;
+      background: var(--card-bg);
+      color: var(--green-800);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scroll-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .scroll-btn:hover:not(:disabled) {
+      background: var(--green-900);
+      color: var(--cream);
+      border-color: var(--green-900);
+      transform: scale(1.06);
+      box-shadow: 0 8px 24px rgba(11, 61, 46, 0.25);
+    }
+
+    [data-theme="dark"] .scroll-btn:hover:not(:disabled) {
+      background: var(--green-600);
+      color: #0a1a12;
+      border-color: var(--green-600);
+    }
+
+    .scroll-btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .scroll-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .scroller-viewport {
+      position: relative;
+      margin: 0 -8px;
+    }
+
+    .scroller-viewport::before,
+    .scroller-viewport::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 24px;
+      width: 60px;
+      z-index: 5;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .scroller-viewport::before {
+      left: 0;
+      background: var(--scroller-fade);
+    }
+
+    .scroller-viewport::after {
+      right: 0;
+      background: var(--scroller-fade-r);
+    }
+
+    .scroller-viewport.at-start::before { opacity: 0; }
+    .scroller-viewport.at-end::after { opacity: 0; }
+
+    .content-scroller {
+      display: flex;
+      gap: 28px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 12px 8px 28px;
+      scroll-snap-type: x mandatory;
+    }
+
+    .content-scroller::-webkit-scrollbar { display: none; }
+
+    .content-item {
+      flex: 0 0 200px;
+      text-align: center;
+      scroll-snap-align: start;
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .content-item:hover {
+      transform: translateY(-8px);
+    }
+
+    .content-thumb {
+      aspect-ratio: 2/3;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      position: relative;
+      box-shadow: var(--thumb-shadow);
+      transition: box-shadow 0.35s ease, transform 0.35s ease;
+    }
+
+    .content-item:hover .content-thumb {
+      box-shadow: 0 20px 48px rgba(0,0,0,0.22);
+    }
+
+    .content-thumb-inner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.85);
+      font-size: 0.95rem;
+      text-align: center;
+      padding: 16px;
+      font-family: 'Playfair Display', serif;
+      letter-spacing: 0.02em;
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .content-item:hover .content-thumb-inner {
+      transform: scale(1.06);
+    }
+
+    .content-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(11, 61, 46, 0.92);
+      backdrop-filter: blur(6px);
+      color: white;
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      padding: 5px 10px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      z-index: 2;
+    }
+
+    .content-item h4 {
+      font-size: 0.95rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .content-item span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Progress dots */
+    .scroller-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .scroller-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--border);
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      padding: 0;
+    }
+
+    .scroller-dot.active {
+      background: var(--green-600);
+      width: 24px;
+      border-radius: 4px;
+    }
+
+    /* ========== CTA ========== */
+    .cta {
+      background: linear-gradient(135deg, #0b3d2e, #166534);
+      color: white;
+      text-align: center;
+      padding: 80px 24px;
+    }
+
+    [data-theme="dark"] .cta {
+      background: linear-gradient(135deg, #061a12, #0d2e22);
+    }
+
+    .cta h2 { font-size: 2.2rem; margin-bottom: 16px; }
+
+    .cta p {
+      font-size: 1.1rem;
+      opacity: 0.85;
+      max-width: 520px;
+      margin: 0 auto 32px;
+    }
+
+    /* ========== FOOTER ========== */
+    .footer {
+      background: var(--footer-bg);
+      color: rgba(255,255,255,0.7);
+      padding: 48px 24px 32px;
+      transition: background 0.35s ease;
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: white;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 28px;
+      font-size: 0.875rem;
+    }
+
+    .footer-links a:hover { color: white; }
+
+    .footer-copy {
+      width: 100%;
+      text-align: center;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.8rem;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 980px) {
+      .features, .articles-grid { grid-template-columns: 1fr 1fr; }
+      .content-item { flex: 0 0 170px; }
+    }
+
+    @media (max-width: 720px) {
+      .nav { display: none; }
+      .mobile-toggle { display: block; }
+      .hero { height: 440px; }
+      .intro-card { padding: 32px 24px; }
+      .features, .articles-grid { grid-template-columns: 1fr; }
+      .section { padding: 56px 20px; }
+      .content-item { flex: 0 0 150px; }
+      .scroller-viewport::before,
+      .scroller-viewport::after { width: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="#" class="logo" data-i18n="logo">AUTHOR NAME</a>
+      <nav class="nav">
+        <a href="#" class="active" data-i18n="nav_home">Home</a>
+        <a href="#" data-i18n="nav_about">About</a>
+        <a href="#" data-i18n="nav_articles">Articles</a>
+        <a href="#" data-i18n="nav_movies">Movies</a>
+        <a href="#" data-i18n="nav_books">Books</a>
+        <a href="#" data-i18n="nav_multimedia">Multimedia</a>
+        <a href="#" data-i18n="nav_news">News</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn lang-btn" id="langToggle" title="Toggle language">
+          <span id="langLabel">বাংলা</span>
+        </button>
+        <button type="button" class="icon-btn" id="themeToggle" title="Toggle dark/light mode" aria-label="Toggle theme">
+          <span id="themeIcon">🌙</span>
+        </button>
+        <button type="button" class="icon-btn" aria-label="Search">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        </button>
+        <button type="button" class="mobile-toggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-eyebrow" data-i18n="hero_eyebrow">Ideas that shape tomorrow</p>
+      <h1 data-i18n="hero_title">Author Name</h1>
+      <p class="hero-sub" data-i18n="hero_sub">Writer · Researcher · Storyteller</p>
+      <div class="hero-actions">
+        <a href="#" class="btn btn-primary" data-i18n="btn_explore">Explore Works</a>
+        <a href="#" class="btn btn-outline" data-i18n="btn_about">About the Author</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Intro -->
+  <div class="intro-wrap">
+    <div class="intro-card">
+      <p data-i18n="intro_p">Welcome to a space for thoughtful ideas, stories, and meaningful conversations.</p>
+      <h2 data-i18n="intro_h2">Discover books, films, and articles</h2>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <section class="section">
+    <p class="section-label" data-i18n="label_discover">Discover</p>
+    <h2 class="section-title" data-i18n="title_journey">About the Journey</h2>
+    <div class="features">
+      <div class="feature-card">
+        <div class="feature-icon">👤</div>
+        <h3 data-i18n="feat1_title">About the Author</h3>
+        <p data-i18n="feat1_desc">Learn about the person behind the work — background, experiences, and the motivation that drives every project.</p>
+        <a href="#" class="link-arrow" data-i18n="read_more">Read more →</a>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">✊</div>
+        <h3 data-i18n="feat2_title">The Mission</h3>
+        <p data-i18n="feat2_desc">Understand the purpose of this platform and how the work aims to create positive impact and awareness.</p>
+        <a href="#" class="link-arrow" data-i18n="read_more">Read more →</a>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📚</div>
+        <h3 data-i18n="feat3_title">Creative Works</h3>
+        <p data-i18n="feat3_desc">Explore books, films, essays, and other projects that have reached audiences across different communities.</p>
+        <a href="#" class="link-arrow" data-i18n="read_more">Read more →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest Articles -->
+  <section class="section">
+    <p class="section-label" data-i18n="label_archive">From the Archive</p>
+    <h2 class="section-title" data-i18n="title_articles">Latest Articles</h2>
+    <div class="articles-grid">
+      <article class="article-card">
+        <div class="article-img">📜</div>
+        <div class="article-body">
+          <div class="article-meta">
+            <span data-i18n="meta_essays">Essays</span>
+            <span>•</span>
+            <span>2024</span>
+          </div>
+          <h3 data-i18n="art1_title">The Power of Ideas in Changing Times</h3>
+          <p data-i18n="art1_desc">An exploration of how thoughtful writing and storytelling can influence culture and open new perspectives.</p>
+          <a href="#" class="link-arrow" data-i18n="read_article">Read article →</a>
+        </div>
+      </article>
+      <article class="article-card">
+        <div class="article-img">🕊️</div>
+        <div class="article-body">
+          <div class="article-meta">
+            <span data-i18n="meta_research">Research</span>
+            <span>•</span>
+            <span>2023</span>
+          </div>
+          <h3 data-i18n="art2_title">Understanding Complex Narratives</h3>
+          <p data-i18n="art2_desc">A closer look at how layered stories help us make sense of social and historical challenges.</p>
+          <a href="#" class="link-arrow" data-i18n="read_article">Read article →</a>
+        </div>
+      </article>
+      <article class="article-card">
+        <div class="article-img">🌍</div>
+        <div class="article-body">
+          <div class="article-meta">
+            <span data-i18n="meta_impact">Impact</span>
+            <span>•</span>
+            <span>2022</span>
+          </div>
+          <h3 data-i18n="art3_title">Stories That Reach Communities</h3>
+          <p data-i18n="art3_desc">How books and films can become tools for awareness and constructive dialogue in everyday life.</p>
+          <a href="#" class="link-arrow" data-i18n="read_article">Read article →</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Movies & Books Premium Scroller -->
+  <section class="content-section">
+    <div class="section">
+      <div class="scroller-wrap">
+        <div class="scroller-header">
+          <div>
+            <p class="section-label" data-i18n="label_works">Featured Works</p>
+            <h2 class="section-title" data-i18n="title_movies_books">Movies & Books</h2>
+          </div>
+          <div class="scroller-nav">
+            <button type="button" class="scroll-btn" id="scrollLeft" aria-label="Scroll left">
+              <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="scroll-btn" id="scrollRight" aria-label="Scroll right">
+              <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="scroller-viewport" id="scrollerViewport">
+          <div class="content-scroller" id="contentScroller">
+            <div class="content-item">
+              <div class="content-thumb">
+                <div class="content-badge" data-i18n="badge_movie">Movie</div>
+                <div class="content-thumb-inner" style="background:linear-gradient(160deg,#1a3a2a,#2d5a45);" data-i18n="film1">Demo Film<br>Title One</div>
+              </div>
+              <h4 data-i18n="film1_title">Demo Film Title One</h4>
+              <span data-i18n="type_doc">Documentary</span>
+            </div>
+            <div class="content-item">
+              <div class="content-thumb">
+                <div class="content-badge" data-i18n="badge_movie">Movie</div>
+                <div class="content-thumb-inner" style="background:linear-gradient(160deg,#2a1a3a,#4a2d5a);" data-i18n="film2">Demo Film<br>Title Two</div>
+              </div>
+              <h4 data-i18n="film2_title">Demo Film Title Two</h4>
+              <span data-i18n="type_feature">Feature Film</span>
+            </div>
+            <div class="content-item">
+              <div class="content-thumb">
+                <div class="content-badge" data-i18n="badge_movie">Movie</div>
+                <div class="content-thumb-inner" style="background:linear-gradient(160deg,#3a1a1a,#5a2d2d);" data-i18n="film3">Demo Film<br>Title Three</div>
+              </div>
+              <h4 data-i18n="film3_title">Demo Film Title Three</h4>
+              <span data-i18n="type_doc">Documentary</span>
+            </div>
+            <div class="content-item">
+              <div class="content-thumb">
+                <div class="content-badge" data-i18n="badge_book">Book</div>
+                <div class="content-thumb-inner" style="background:linear-gradient(160deg,#3d2e0b,#6b5218);" data-i18n="book1">Demo Book<br>Title One</div>
+              </div>
+              <h4 data-i18n="book1_title">Demo Book Title One</h4>
+              <span data-i18n="type_nonfiction">Non-fiction</span>
+            </div>
+            <div class="content-item">
+              <div class="content-thumb">
+                <div class="content-badge" data-i18n="badge_book">Book</div>
+                <div class="content-thumb-inner" style="background:linear-gradient(160deg,#0b3d2e,#1a5c43);" data-i18n="book2">Demo Book<br>Title Two</div>
+              </div>
+              <h4 data-i18n="book2_title">Demo Book Title Two</h4>
+              <span data-i18n="type_history">History</span>
+            </div>
+            <div class="content-item">
+              <div class="content-thumb">
+                <div class="content-badge" data-i18n="badge_book">Book</div>
+                <div class="content-thumb-inner" style="background:linear-gradient(160deg,#1a2a4a,#2d3d6a);" data-i18n="book3">Demo Book<br>Title Three</div>
+              </div>
+              <h4 data-i18n="book3_title">Demo Book Title Three</h4>
+              <span data-i18n="type_essay">Essays</span>
+            </div>
+            <div class="content-item">
+              <div class="content-thumb">
+                <div class="content-badge" data-i18n="badge_movie">Movie</div>
+                <div class="content-thumb-inner" style="background:linear-gradient(160deg,#4a2a1a,#6a3d2d);" data-i18n="film4">Demo Film<br>Title Four</div>
+              </div>
+              <h4 data-i18n="film4_title">Demo Film Title Four</h4>
+              <span data-i18n="type_doc">Documentary</span>
+            </div>
+            <div class="content-item">
+              <div class="content-thumb">
+                <div class="content-badge" data-i18n="badge_book">Book</div>
+                <div class="content-thumb-inner" style="background:linear-gradient(160deg,#2a3a1a,#4a5a2d);" data-i18n="book4">Demo Book<br>Title Four</div>
+              </div>
+              <h4 data-i18n="book4_title">Demo Book Title Four</h4>
+              <span data-i18n="type_nonfiction">Non-fiction</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="scroller-dots" id="scrollerDots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <h2 data-i18n="cta_title">Stay Connected</h2>
+    <p data-i18n="cta_desc">Get updates on new articles, book releases, screenings, and upcoming events.</p>
+    <a href="#" class="btn btn-primary" data-i18n="cta_btn">Get Updates</a>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo" data-i18n="logo">Author Name</div>
+      <div class="footer-links">
+        <a href="#" data-i18n="nav_home">Home</a>
+        <a href="#" data-i18n="nav_about">About</a>
+        <a href="#" data-i18n="nav_articles">Articles</a>
+        <a href="#" data-i18n="nav_books">Books</a>
+        <a href="#" data-i18n="nav_contact">Contact</a>
+      </div>
+      <div class="footer-copy" data-i18n="footer_copy">
+        © 2025 Author Name. All rights reserved. · UI Preview for client presentation
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ========== THEME TOGGLE ==========
+      var html = document.documentElement;
+      var themeToggle = document.getElementById('themeToggle');
+      var themeIcon = document.getElementById('themeIcon');
+
+      function getStoredTheme() {
+        try { return localStorage.getItem('theme'); } catch (e) { return null; }
+      }
+      function setStoredTheme(val) {
+        try { localStorage.setItem('theme', val); } catch (e) {}
+      }
+
+      var savedTheme = getStoredTheme() || 'light';
+      html.setAttribute('data-theme', savedTheme);
+      themeIcon.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+
+      themeToggle.addEventListener('click', function (e) {
+        e.preventDefault();
+        var current = html.getAttribute('data-theme');
+        var next = current === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-theme', next);
+        setStoredTheme(next);
+        themeIcon.textContent = next === 'dark' ? '☀️' : '🌙';
+      });
+
+      // ========== LANGUAGE TOGGLE ==========
+      var translations = {
+        en: {
+          logo: "AUTHOR NAME",
+          nav_home: "Home",
+          nav_about: "About",
+          nav_articles: "Articles",
+          nav_movies: "Movies",
+          nav_books: "Books",
+          nav_multimedia: "Multimedia",
+          nav_news: "News",
+          nav_contact: "Contact",
+          hero_eyebrow: "Ideas that shape tomorrow",
+          hero_title: "Author Name",
+          hero_sub: "Writer · Researcher · Storyteller",
+          btn_explore: "Explore Works",
+          btn_about: "About the Author",
+          intro_p: "Welcome to a space for thoughtful ideas, stories, and meaningful conversations.",
+          intro_h2: "Discover books, films, and articles",
+          label_discover: "Discover",
+          title_journey: "About the Journey",
+          feat1_title: "About the Author",
+          feat1_desc: "Learn about the person behind the work — background, experiences, and the motivation that drives every project.",
+          feat2_title: "The Mission",
+          feat2_desc: "Understand the purpose of this platform and how the work aims to create positive impact and awareness.",
+          feat3_title: "Creative Works",
+          feat3_desc: "Explore books, films, essays, and other projects that have reached audiences across different communities.",
+          read_more: "Read more →",
+          label_archive: "From the Archive",
+          title_articles: "Latest Articles",
+          meta_essays: "Essays",
+          meta_research: "Research",
+          meta_impact: "Impact",
+          art1_title: "The Power of Ideas in Changing Times",
+          art1_desc: "An exploration of how thoughtful writing and storytelling can influence culture and open new perspectives.",
+          art2_title: "Understanding Complex Narratives",
+          art2_desc: "A closer look at how layered stories help us make sense of social and historical challenges.",
+          art3_title: "Stories That Reach Communities",
+          art3_desc: "How books and films can become tools for awareness and constructive dialogue in everyday life.",
+          read_article: "Read article →",
+          label_works: "Featured Works",
+          title_movies_books: "Movies & Books",
+          badge_movie: "Movie",
+          badge_book: "Book",
+          film1: "Demo Film<br>Title One",
+          film1_title: "Demo Film Title One",
+          film2: "Demo Film<br>Title Two",
+          film2_title: "Demo Film Title Two",
+          film3: "Demo Film<br>Title Three",
+          film3_title: "Demo Film Title Three",
+          film4: "Demo Film<br>Title Four",
+          film4_title: "Demo Film Title Four",
+          book1: "Demo Book<br>Title One",
+          book1_title: "Demo Book Title One",
+          book2: "Demo Book<br>Title Two",
+          book2_title: "Demo Book Title Two",
+          book3: "Demo Book<br>Title Three",
+          book3_title: "Demo Book Title Three",
+          book4: "Demo Book<br>Title Four",
+          book4_title: "Demo Book Title Four",
+          type_doc: "Documentary",
+          type_feature: "Feature Film",
+          type_nonfiction: "Non-fiction",
+          type_history: "History",
+          type_essay: "Essays",
+          cta_title: "Stay Connected",
+          cta_desc: "Get updates on new articles, book releases, screenings, and upcoming events.",
+          cta_btn: "Get Updates",
+          footer_copy: "© 2025 Author Name. All rights reserved. · UI Preview for client presentation"
+        },
+        bn: {
+          logo: "কৃষিবিদ মোহাম্মদ রফিকুল ইসলাম",
+          nav_home: "হোম",
+          nav_about: "সংকলক পরিচিতি",
+          nav_articles: "সংকলিত গ্রন্থসমূহ",
+          nav_movies: "প্রবন্ধ ও ভাবনা",
+          nav_multimedia: "মাল্টিমিডিয়া",
+          nav_contact: "যোগাযোগ",
+          hero_eyebrow: "আগামীর চিন্তাধারা",
+          hero_title: "লেখকের নাম",
+          hero_sub: "লেখক · গবেষক · গল্পকার",
+          btn_explore: "কাজ দেখুন",
+          btn_about: "লেখক সম্পর্কে",
+          intro_p: "চিন্তাশীল ধারণা, গল্প এবং অর্থপূর্ণ আলোচনার একটি জায়গায় স্বাগতম।",
+          intro_h2: "বই, সিনেমা এবং প্রবন্ধ আবিষ্কার করুন",
+          label_discover: "আবিষ্কার",
+          title_journey: "যাত্রা সম্পর্কে",
+          feat1_title: "লেখক সম্পর্কে",
+          feat1_desc: "কাজের পেছনের মানুষকে জানুন — পটভূমি, অভিজ্ঞতা এবং প্রতিটি প্রকল্পের অনুপ্রেরণা।",
+          feat2_title: "মিশন",
+          feat2_desc: "এই প্ল্যাটফর্মের উদ্দেশ্য এবং কীভাবে কাজটি ইতিবাচক প্রভাব ও সচেতনতা তৈরি করে তা বুঝুন।",
+          feat3_title: "সৃজনশীল কাজ",
+          feat3_desc: "বই, সিনেমা, প্রবন্ধ এবং অন্যান্য প্রকল্প অন্বেষণ করুন যা বিভিন্ন সম্প্রদায়ে পৌঁছেছে।",
+          read_more: "আরও পড়ুন →",
+          label_archive: "আর্কাইভ থেকে",
+          title_articles: "সাম্প্রতিক প্রবন্ধ",
+          meta_essays: "প্রবন্ধ",
+          meta_research: "গবেষণা",
+          meta_impact: "প্রভাব",
+          art1_title: "পরিবর্তনের সময়ে ধারণার শক্তি",
+          art1_desc: "চিন্তাশীল লেখা এবং গল্প বলা কীভাবে সংস্কৃতিকে প্রভাবিত করতে পারে তার অন্বেষণ।",
+          art2_title: "জটিল আখ্যান বোঝা",
+          art2_desc: "স্তরযুক্ত গল্প কীভাবে সামাজিক ও ঐতিহাসিক চ্যালেঞ্জ বুঝতে সাহায্য করে তার দিকে নজর।",
+          art3_title: "সম্প্রদায়ে পৌঁছানো গল্প",
+          art3_desc: "বই ও সিনেমা কীভাবে সচেতনতা এবং গঠনমূলক সংলাপের হাতিয়ার হয়ে উঠতে পারে।",
+          read_article: "প্রবন্ধ পড়ুন →",
+          label_works: "নির্বাচিত কাজ",
+          title_movies_books: "সিনেমা ও বই",
+          badge_movie: "সিনেমা",
+          badge_book: "বই",
+          film1: "ডেমো সিনেমা<br>শিরোনাম এক",
+          film1_title: "ডেমো সিনেমা শিরোনাম এক",
+          film2: "ডেমো সিনেমা<br>শিরোনাম দুই",
+          film2_title: "ডেমো সিনেমা শিরোনাম দুই",
+          film3: "ডেমো সিনেমা<br>শিরোনাম তিন",
+          film3_title: "ডেমো সিনেমা শিরোনাম তিন",
+          film4: "ডেমো সিনেমা<br>শিরোনাম চার",
+          film4_title: "ডেমো সিনেমা শিরোনাম চার",
+          book1: "ডেমো বই<br>শিরোনাম এক",
+          book1_title: "ডেমো বই শিরোনাম এক",
+          book2: "ডেমো বই<br>শিরোনাম দুই",
+          book2_title: "ডেমো বই শিরোনাম দুই",
+          book3: "ডেমো বই<br>শিরোনাম তিন",
+          book3_title: "ডেমো বই শিরোনাম তিন",
+          book4: "ডেমো বই<br>শিরোনাম চার",
+          book4_title: "ডেমো বই শিরোনাম চার",
+          type_doc: "ডকুমেন্টারি",
+          type_feature: "ফিচার ফিল্ম",
+          type_nonfiction: "নন-ফিকশন",
+          type_history: "ইতিহাস",
+          type_essay: "প্রবন্ধ",
+          cta_title: "সংযুক্ত থাকুন",
+          cta_desc: "নতুন প্রবন্ধ, বই প্রকাশ, স্ক্রিনিং এবং আসন্ন ইভেন্টের আপডেট পান।",
+          cta_btn: "আপডেট পান",
+          footer_copy: "© ২০২৫ লেখকের নাম। সর্বস্বত্ব সংরক্ষিত। · ক্লায়েন্ট উপস্থাপনার জন্য UI প্রিভিউ"
+        }
+      };
+
+      var langLabel = document.getElementById('langLabel');
+      var langToggle = document.getElementById('langToggle');
+
+      function getStoredLang() {
+        try { return localStorage.getItem('lang'); } catch (e) { return null; }
+      }
+      function setStoredLang(val) {
+        try { localStorage.setItem('lang', val); } catch (e) {}
+      }
+
+      var currentLang = getStoredLang() || 'en';
+
+      function applyLanguage(lang) {
+        var dict = translations[lang];
+        if (!dict) return;
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var key = el.getAttribute('data-i18n');
+          if (dict[key] !== undefined) {
+            el.innerHTML = dict[key];
+          }
+        });
+        langLabel.textContent = lang === 'en' ? 'বাংলা' : 'English';
+        html.lang = lang === 'bn' ? 'bn' : 'en';
+        setStoredLang(lang);
+        currentLang = lang;
+      }
+
+      applyLanguage(currentLang);
+
+      langToggle.addEventListener('click', function (e) {
+        e.preventDefault();
+        var next = currentLang === 'en' ? 'bn' : 'en';
+        applyLanguage(next);
+      });
+
+      // ========== PREMIUM SCROLLER ==========
+      var scroller = document.getElementById('contentScroller');
+      var viewport = document.getElementById('scrollerViewport');
+      var btnLeft = document.getElementById('scrollLeft');
+      var btnRight = document.getElementById('scrollRight');
+      var dotsContainer = document.getElementById('scrollerDots');
+      var items = scroller.querySelectorAll('.content-item');
+      var itemWidth = 228; // 200 + gap
+
+      // Build dots
+      var numDots = Math.max(1, Math.ceil(items.length / 3));
+      for (var i = 0; i < numDots; i++) {
+        var dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'scroller-dot' + (i === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', 'Go to page ' + (i + 1));
+        (function (idx) {
+          dot.addEventListener('click', function () {
+            scroller.scrollTo({ left: idx * itemWidth * 3, behavior: 'smooth' });
+          });
+        })(i);
+        dotsContainer.appendChild(dot);
+      }
+      var dots = dotsContainer.querySelectorAll('.scroller-dot');
+
+      function updateScrollerUI() {
+        var maxScroll = scroller.scrollWidth - scroller.clientWidth;
+        var left = scroller.scrollLeft;
+
+        btnLeft.disabled = left <= 8;
+        btnRight.disabled = left >= maxScroll - 8;
+
+        viewport.classList.toggle('at-start', left <= 8);
+        viewport.classList.toggle('at-end', left >= maxScroll - 8);
+
+        // Update dots
+        var page = Math.round(left / (itemWidth * 3));
+        page = Math.min(page, dots.length - 1);
+        dots.forEach(function (d, i) {
+          d.classList.toggle('active', i === page);
+        });
+      }
+
+      btnLeft.addEventListener('click', function (e) {
+        e.preventDefault();
+        scroller.scrollBy({ left: -itemWidth * 2, behavior: 'smooth' });
+      });
+
+      btnRight.addEventListener('click', function (e) {
+        e.preventDefault();
+        scroller.scrollBy({ left: itemWidth * 2, behavior: 'smooth' });
+      });
+
+      scroller.addEventListener('scroll', updateScrollerUI);
+      window.addEventListener('resize', function () {
+        itemWidth = items[0] ? items[0].offsetWidth + 28 : 228;
+        updateScrollerUI();
+      });
+
+      // Initial
+      setTimeout(updateScrollerUI, 50);
+    })();
+  </script>
+
+</body>
+</html>
