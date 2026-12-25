@@ -1,5 +1,14 @@
 import Link from "next/link";
 import { site } from "@/data/site";
+import { essays } from "@/data/essays";
+
+const bnDigits = "০১২৩৪৫৬৭৮৯";
+
+function toBnNumber(value) {
+  return String(value)
+    .padStart(2, "0")
+    .replace(/\d/g, (digit) => bnDigits[digit]);
+}
 
 const compilations = [
   {
@@ -36,39 +45,6 @@ const compilations = [
     icon: "🌾",
     title: "কর্মফল: জীবনের অব্যর্থ বিচারক",
     description: "",
-    background: "linear-gradient(135deg,#0b3d2e,#1a5c43)",
-  },
-];
-
-const selectedEssays = [
-  {
-    icon: "⚖️",
-    title: "বিজ্ঞান বনাম ধর্ম: আসলেই কি কোনো বিরোধ আছে?",
-    background: "linear-gradient(135deg,#0f4c3a,#1a7a4c)",
-  },
-  {
-    icon: "🌱",
-    title: "পদ্ধতিগতভাবে সমাজে কল্যাণকর চিন্তার প্রতিফলন ঘটার উপায়",
-    background: "linear-gradient(135deg,#1a3a2a,#2d5a45)",
-  },
-  {
-    icon: "💨",
-    title: "অসম প্রতিযোগিতা ও তুলনার বিষবাষ্প",
-    background: "linear-gradient(135deg,#2a1a3a,#4a2d5a)",
-  },
-  {
-    icon: "🧠",
-    title: "মুক্তচিন্তা ও অন্ধ আনুগত্য: মননশীলতার সংকট ও উত্তরণ",
-    background: "linear-gradient(135deg,#3a1a1a,#5a2d2d)",
-  },
-  {
-    icon: "🔬",
-    title: "নাস্তিকতা: জ্ঞানের বিবর্তন ও সত্য সন্ধানের জৈবিক-মনস্তাত্ত্বিক প্রক্রিয়া",
-    background: "linear-gradient(135deg,#3d2e0b,#6b5218)",
-  },
-  {
-    icon: "🕊️",
-    title: "ধারণাগত বিশ্বাস বনাম কার্যে পরিণত বিশ্বাস",
     background: "linear-gradient(135deg,#0b3d2e,#1a5c43)",
   },
 ];
@@ -217,17 +193,22 @@ export default function HomePage() {
       <section className="section">
         <p className="section-label">লেখা ও ভাবনা</p>
         <h2 className="section-title">নির্বাচিত প্রবন্ধ ও ভাবনা</h2>
-        <div className="articles-grid">
-          {selectedEssays.map((essay) => (
-            <article className="article-card" key={essay.title}>
-              <div
-                className="article-img"
-                style={{ background: essay.background }}
-              >
-                {essay.icon}
-              </div>
-              <div className="article-body">
-                <h3>{essay.title}</h3>
+        <div className="card-grid essay-card-grid essay-list-grid home-essay-grid">
+          {essays.map((essay, index) => (
+            <article className="info-card essay-card" key={essay.slug}>
+              <span className="essay-card-num" aria-hidden="true">
+                {toBnNumber(index + 1)}
+              </span>
+              <span className="tag">{essay.tag}</span>
+              <h3>{essay.title}</h3>
+              <p>
+                {essay.lead && <strong>{essay.lead}</strong>} {essay.description}
+              </p>
+              <div className="essay-card-foot">
+                <Link href={`/essays/${essay.slug}`} className="link-arrow">
+                  সম্পূর্ণ প্রবন্ধ পড়ুন
+                  <span aria-hidden="true">→</span>
+                </Link>
               </div>
             </article>
           ))}

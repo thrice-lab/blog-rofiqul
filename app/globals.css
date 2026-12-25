@@ -993,14 +993,18 @@ img {
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 38px 34px 30px;
-  border-radius: 20px;
+  padding: 36px 34px 28px;
+  border-radius: 22px;
+  border: 1px solid rgba(11, 61, 46, 0.08);
   background:
-    radial-gradient(120% 90% at 100% 0%, rgba(26, 122, 76, 0.07) 0%, transparent 55%),
-    var(--card-bg);
+    radial-gradient(135% 100% at 100% 0%, rgba(26, 122, 76, 0.09) 0%, transparent 58%),
+    radial-gradient(110% 85% at 0% 100%, rgba(26, 122, 76, 0.05) 0%, transparent 62%),
+    linear-gradient(180deg, #ffffff 0%, #faf8f3 100%);
   box-shadow:
+    inset 0 1px 0 #ffffff,
     0 1px 2px rgba(11, 61, 46, 0.04),
-    0 10px 30px -12px rgba(11, 61, 46, 0.14);
+    0 8px 20px -14px rgba(11, 61, 46, 0.18),
+    0 30px 60px -36px rgba(11, 61, 46, 0.3);
   overflow: hidden;
   transition:
     transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
@@ -1012,9 +1016,9 @@ img {
   content: "";
   position: absolute;
   inset: 0 0 auto 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--green-900), var(--green-600) 55%, transparent);
-  transform: scaleX(0.35);
+  height: 3px;
+  background: linear-gradient(90deg, var(--green-900), var(--green-600) 45%, rgba(26, 122, 76, 0));
+  transform: scaleX(0.3);
   transform-origin: left;
   transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
@@ -1022,9 +1026,15 @@ img {
 .essay-card:hover {
   transform: translateY(-6px);
   border-color: rgba(26, 122, 76, 0.45);
+  background:
+    radial-gradient(135% 100% at 100% 0%, rgba(26, 122, 76, 0.13) 0%, transparent 60%),
+    radial-gradient(110% 85% at 0% 100%, rgba(26, 122, 76, 0.07) 0%, transparent 62%),
+    linear-gradient(180deg, #ffffff 0%, #f7f5ef 100%);
   box-shadow:
-    0 2px 4px rgba(11, 61, 46, 0.04),
-    0 24px 48px -18px rgba(11, 61, 46, 0.28);
+    inset 0 1px 0 #ffffff,
+    0 2px 4px rgba(11, 61, 46, 0.05),
+    0 12px 28px -16px rgba(11, 61, 46, 0.22),
+    0 40px 70px -40px rgba(11, 61, 46, 0.42);
 }
 
 .essay-card:hover::before {
@@ -1033,45 +1043,197 @@ img {
 
 .essay-card-num {
   position: absolute;
-  top: 26px;
-  right: 30px;
+  top: 22px;
+  right: 26px;
   font-family: var(--font-heading), "Noto Serif Bengali", serif;
-  font-size: 2.1rem;
-  font-weight: 600;
+  font-size: 2.6rem;
+  font-weight: 700;
   line-height: 1;
-  color: var(--green-900);
-  opacity: 0.1;
+  background: linear-gradient(180deg, var(--green-900), rgba(26, 122, 76, 0.25));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0.16;
   letter-spacing: 0.02em;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.35s ease;
 }
 
 .essay-card:hover .essay-card-num {
-  opacity: 0.18;
+  opacity: 0.32;
 }
 
 .essay-card .tag {
   align-self: flex-start;
-  background: rgba(26, 122, 76, 0.09);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: linear-gradient(135deg, rgba(26, 122, 76, 0.13), rgba(26, 122, 76, 0.05));
   color: var(--green-800);
-  border: 1px solid rgba(26, 122, 76, 0.22);
+  border: 1px solid rgba(26, 122, 76, 0.2);
   padding: 5px 14px;
   margin-bottom: 18px;
+  letter-spacing: 0.01em;
+}
+
+.essay-card .tag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.75;
+}
+
+[data-theme="dark"] .essay-card {
+  background:
+    radial-gradient(135% 100% at 100% 0%, rgba(74, 222, 128, 0.12) 0%, transparent 58%),
+    radial-gradient(110% 85% at 0% 100%, rgba(74, 222, 128, 0.06) 0%, transparent 62%),
+    linear-gradient(180deg, #1c2420 0%, #171d1a 100%);
+  border-color: rgba(74, 222, 128, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 1px 2px rgba(0, 0, 0, 0.3),
+    0 8px 20px -14px rgba(0, 0, 0, 0.55),
+    0 30px 60px -36px rgba(0, 0, 0, 0.7);
+}
+
+[data-theme="dark"] .essay-card:hover {
+  border-color: rgba(74, 222, 128, 0.4);
+  background:
+    radial-gradient(135% 100% at 100% 0%, rgba(74, 222, 128, 0.16) 0%, transparent 60%),
+    radial-gradient(110% 85% at 0% 100%, rgba(74, 222, 128, 0.08) 0%, transparent 62%),
+    linear-gradient(180deg, #1e2722 0%, #191f1c 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 2px 4px rgba(0, 0, 0, 0.3),
+    0 40px 70px -40px rgba(0, 0, 0, 0.75);
+}
+
+[data-theme="dark"] .essay-card-num {
+  background: linear-gradient(180deg, var(--green-800), rgba(74, 222, 128, 0.3));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* ========== HOME ESSAY CARDS (COMPACT) ========== */
+.home-essay-grid {
+  gap: 22px;
+}
+
+.home-essay-grid .essay-card {
+  padding: 22px 22px 18px;
+  border-radius: 16px;
+}
+
+.home-essay-grid .essay-card-num {
+  top: 18px;
+  right: 18px;
+  font-size: 1.45rem;
+}
+
+.home-essay-grid .essay-card .tag {
+  font-size: 0.72rem;
+  padding: 3px 10px;
+  margin-bottom: 12px;
+}
+
+.home-essay-grid .essay-card h3 {
+  font-size: 1.02rem;
+  line-height: 1.45;
+  margin-bottom: 10px;
+  padding-right: 32px;
+}
+
+.home-essay-grid .essay-card p {
+  font-size: 0.84rem;
+  line-height: 1.7;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.home-essay-grid .essay-card-foot {
+  margin-top: 16px;
+  padding-top: 12px;
+}
+
+.home-essay-grid .essay-card .link-arrow {
+  font-size: 0.82rem;
+}
+
+/* ========== ESSAY PAGE CARDS (SOFT SHADE) ========== */
+.essay-list-grid .essay-card {
+  border: 1px solid rgba(26, 122, 76, 0.14);
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(26, 122, 76, 0.1) 0%, transparent 60%),
+    radial-gradient(100% 80% at 0% 100%, rgba(26, 122, 76, 0.06) 0%, transparent 62%),
+    linear-gradient(180deg, #ffffff 0%, #f1f8f4 100%);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 1px 2px rgba(11, 61, 46, 0.04),
+    0 10px 24px -16px rgba(11, 61, 46, 0.2),
+    0 30px 60px -40px rgba(11, 61, 46, 0.3);
+}
+
+.essay-list-grid .essay-card::before {
+  height: 3px;
+  background: linear-gradient(90deg, var(--green-600), rgba(26, 122, 76, 0.25) 55%, transparent);
+  transform: scaleX(0.45);
+}
+
+.essay-list-grid .essay-card:hover {
+  border-color: rgba(26, 122, 76, 0.4);
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(26, 122, 76, 0.14) 0%, transparent 60%),
+    radial-gradient(100% 80% at 0% 100%, rgba(26, 122, 76, 0.08) 0%, transparent 62%),
+    linear-gradient(180deg, #ffffff 0%, #edf6f1 100%);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 2px 4px rgba(11, 61, 46, 0.05),
+    0 18px 34px -20px rgba(11, 61, 46, 0.26),
+    0 40px 70px -44px rgba(11, 61, 46, 0.4);
+}
+
+[data-theme="dark"] .essay-list-grid .essay-card {
+  border-color: rgba(74, 222, 128, 0.14);
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(74, 222, 128, 0.1) 0%, transparent 60%),
+    radial-gradient(100% 80% at 0% 100%, rgba(74, 222, 128, 0.05) 0%, transparent 62%),
+    linear-gradient(180deg, #1b2420 0%, #161e1a 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 1px 2px rgba(0, 0, 0, 0.3),
+    0 10px 24px -16px rgba(0, 0, 0, 0.5),
+    0 30px 60px -40px rgba(0, 0, 0, 0.6);
+}
+
+[data-theme="dark"] .essay-list-grid .essay-card:hover {
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(74, 222, 128, 0.14) 0%, transparent 60%),
+    radial-gradient(100% 80% at 0% 100%, rgba(74, 222, 128, 0.07) 0%, transparent 62%),
+    linear-gradient(180deg, #1d2721 0%, #18211c 100%);
 }
 
 .essay-card h3 {
-  font-size: 1.34rem;
+  font-size: 1.36rem;
+  font-weight: 700;
   line-height: 1.5;
   letter-spacing: -0.01em;
   margin-bottom: 14px;
-  padding-right: 44px;
+  padding-right: 52px;
   color: var(--green-900);
 }
 
 .essay-card p {
   flex: 1;
-  font-size: 0.96rem;
+  font-size: 0.95rem;
   line-height: 1.85;
   color: var(--text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .essay-card p strong {
@@ -1082,28 +1244,55 @@ img {
 .essay-card-foot {
   margin-top: 24px;
   padding-top: 20px;
-  border-top: 1px solid var(--border);
+  background-image: linear-gradient(90deg, rgba(26, 122, 76, 0.2), rgba(26, 122, 76, 0));
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+  background-position: top left;
 }
 
 .essay-card .link-arrow {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
+  padding: 7px 14px 7px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(26, 122, 76, 0.26);
+  background: rgba(26, 122, 76, 0.05);
   font-weight: 600;
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   color: var(--green-800);
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 
 .essay-card .link-arrow span {
-  transition: transform 0.25s ease;
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(26, 122, 76, 0.12);
+  transition: transform 0.25s ease, background 0.3s ease;
 }
 
 .essay-card:hover .link-arrow {
-  color: var(--green-600);
+  background: var(--green-800);
+  border-color: var(--green-800);
+  color: #ffffff;
 }
 
 .essay-card:hover .link-arrow span {
-  transform: translateX(4px);
+  background: rgba(255, 255, 255, 0.22);
+  transform: translateX(3px);
+}
+
+[data-theme="dark"] .essay-card:hover .link-arrow {
+  background: rgba(74, 222, 128, 0.16);
+  border-color: rgba(74, 222, 128, 0.45);
+  color: #7dcca0;
+}
+
+[data-theme="dark"] .essay-card:hover .link-arrow span {
+  background: rgba(74, 222, 128, 0.18);
 }
 
 .tag {
@@ -1137,12 +1326,6 @@ img {
 .essay-body h2 {
   color: inherit;
   font-weight: 700;
-}
-
-.prose .essay-author {
-  font-weight: 600;
-  color: var(--green-900);
-  margin-bottom: 20px;
 }
 
 .prose ul {

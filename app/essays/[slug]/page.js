@@ -22,7 +22,6 @@ export default async function EssayPage({ params }) {
 
       <section className="section">
         <div className="prose essay-body">
-          <p className="essay-author">{site.name}</p>
           {essay.body ? (
             essay.body.map((block, index) => {
               if (block.type === "h2") {

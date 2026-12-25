@@ -13,16 +13,12 @@ function toBnNumber(value) {
 export default function EssaysPage() {
   return (
     <>
-      <PageHero
-        label="লেখা ও ভাবনা"
-        title="প্রবন্ধ ও ভাবনা"
-        description="সমাজ, কৃষি, সংস্কৃতি ও মানুষের অভিজ্ঞতা নিয়ে রচিত প্রবন্ধ ও চিন্তার সংগ্রহ।"
-      />
+      <PageHero label="লেখা ও ভাবনা" title="প্রবন্ধ ও ভাবনা" />
 
       <section className="section">
         <p className="section-label">লেখা ও ভাবনা</p>
         <h2 className="section-title">নির্বাচিত প্রবন্ধ ও ভাবনা</h2>
-        <div className="card-grid essay-card-grid">
+        <div className="card-grid essay-card-grid essay-list-grid">
           {essays.map((essay, index) => (
             <article className="info-card essay-card" key={essay.slug}>
               <span className="essay-card-num" aria-hidden="true">
