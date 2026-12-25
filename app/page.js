@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { site } from "@/data/site";
 import { essays } from "@/data/essays";
+import { books } from "@/data/books";
 
 const bnDigits = "০১২৩৪৫৬৭৮৯";
 
@@ -10,44 +11,14 @@ function toBnNumber(value) {
     .replace(/\d/g, (digit) => bnDigits[digit]);
 }
 
-const compilations = [
-  {
-    icon: "📖",
-    title: "চিার মুক্তাঙ্গনে কুরআন",
-    description: "দার্শনিক, বৈজ্ঞানিক ও মুক্তচিন্তামূলক সংকলন",
-    background: "linear-gradient(135deg,#0f4c3a,#1a7a4c)",
-  },
-  {
-    icon: "✨",
-    title: "সৃষ্টিতেই স্রষ্টা, বাইরে নয়",
-    description: "সমগ্র অস্তিত্বের স্বরূপ ও স্রষ্টার ধারণা",
-    background: "linear-gradient(135deg,#1a3a2a,#2d5a45)",
-  },
-  {
-    icon: "🕊️",
-    title: "আচারসিদ্ধ ধর্ম, সাম্প্রদায়িকতা এবং বিপন্ন মানবিকতা",
-    description: "",
-    background: "linear-gradient(135deg,#2a1a3a,#4a2d5a)",
-  },
-  {
-    icon: "⚖️",
-    title: "মুসলমানদের হাতে আল্লাহ, নবী-রাসুল ও কুরআন অবমাননা",
-    description: "",
-    background: "linear-gradient(135deg,#3a1a1a,#5a2d2d)",
-  },
-  {
-    icon: "💭",
-    title: "নাস্তিকতার অবৈতনিক অনুঘটক",
-    description: "ধর্ম, সমাজ, মানবতা ও যৌক্তিকতার টানাপোড়েন",
-    background: "linear-gradient(135deg,#3d2e0b,#6b5218)",
-  },
-  {
-    icon: "🌾",
-    title: "কর্মফল: জীবনের অব্যর্থ বিচারক",
-    description: "",
-    background: "linear-gradient(135deg,#0b3d2e,#1a5c43)",
-  },
-];
+function shortSummary(text) {
+  const cut = text.indexOf(":");
+  const body = cut > 0 ? text.slice(cut + 1).trim() : text;
+  if (body.length <= 110) return body;
+  const clipped = body.slice(0, 110);
+  const space = clipped.lastIndexOf(" ");
+  return `${clipped.slice(0, space > 60 ? space : 110)}…`;
+}
 
 export default function HomePage() {
   return (
@@ -167,18 +138,23 @@ export default function HomePage() {
       <section className="section">
         <p className="section-label">সংকলন</p>
         <h2 className="section-title">উল্লেখযোগ্য সংকলিত গ্রন্থসমূহ</h2>
-        <div className="articles-grid">
-          {compilations.map((item) => (
-            <article className="article-card" key={item.title}>
-              <div
-                className="article-img"
-                style={{ background: item.background }}
-              >
-                {item.icon}
+        <div className="book-list home-book-grid">
+          {books.map((book) => (
+            <article className="book-card book-card--mini" key={book.slug}>
+              <div className="book-cover">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={book.cover}
+                  alt={`${book.title} — বইয়ের প্রচ্ছদ`}
+                  width={240}
+                  height={360}
+                  loading="lazy"
+                />
               </div>
-              <div className="article-body">
-                <h3>{item.title}</h3>
-                {item.description && <p>{item.description}</p>}
+              <div className="book-body">
+                <h3>{book.title}</h3>
+                <p className="book-writer">{book.writer}</p>
+                <p className="book-summary">{shortSummary(book.summary)}</p>
               </div>
             </article>
           ))}

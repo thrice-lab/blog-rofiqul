@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    <linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1c3f53"/>
+      <stop offset="55%" stop-color="#e9c07a"/>
+      <stop offset="100%" stop-color="#f6ead2"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d9b071"/>
+      <stop offset="100%" stop-color="#0f4c3a"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#dawn)"/>
+  <circle cx="200" cy="292" r="54" fill="#fdf3d9" opacity="0.9"/>
+  <path d="M0 330 L90 236 L168 330 Z" fill="#204a52" opacity="0.9"/>
+  <path d="M140 330 L238 214 L330 330 Z" fill="#163d44"/>
+  <path d="M300 330 L400 254 L400 330 Z" fill="#204a52" opacity="0.75"/>
+  <path d="M0 330 L400 330 L400 600 L0 600 Z" fill="url(#water)"/>
+  <g stroke="#fdf3d9" stroke-width="2" opacity="0.35" stroke-linecap="round">
+    <path d="M40 372 h70"/>
+    <path d="M150 392 h110"/>
+    <path d="M60 420 h60"/>
+    <path d="M200 448 h120"/>
+    <path d="M90 476 h70"/>
+  </g>
+  <g fill="#fdf3d9" opacity="0.85">
+    <path d="M200 380 l10 18 -10 18 -10 -18 Z"/>
+  </g>
+  <rect x="0" y="510" width="400" height="90" fill="#0a3327"/>
+  <rect x="0" y="504" width="400" height="6" fill="#c98b3c"/>
+</svg>

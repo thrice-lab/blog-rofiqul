@@ -1,6 +1,7 @@
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import { essays } from "@/data/essays";
+import { site } from "@/data/site";
 
 const bnDigits = "০১২৩৪৫৬৭৮৯";
 
@@ -13,7 +14,7 @@ function toBnNumber(value) {
 export default function EssaysPage() {
   return (
     <>
-      <PageHero label="লেখা ও ভাবনা" title="প্রবন্ধ ও ভাবনা" />
+      <PageHero label="লেখা ও ভাবনা" title="প্রবন্ধ ও ভাবনা" author={site.name} />
 
       <section className="section">
         <p className="section-label">লেখা ও ভাবনা</p>

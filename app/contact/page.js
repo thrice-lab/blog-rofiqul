@@ -1,8 +1,20 @@
 "use client";
 
 import { useState } from "react";
+import PageHero from "@/components/PageHero";
+import { site } from "@/data/site";
 
 const initialForm = { name: "", email: "", subject: "", message: "" };
+
+const phones = [
+  { display: "+৮৮০ ১৭৩৪-৪০০০৫১", href: "tel:+8801734400051" },
+  { display: "+৮৮০ ১৫৬৮-৭৪৬৪১০", href: "tel:+8801568746410" },
+];
+
+const emails = [
+  { display: "mohammadrafiqulislam@gmail.com", href: "mailto:mohammadrafiqulislam@gmail.com" },
+  { display: "riqulislam@yahoo.com", href: "mailto:riqulislam@yahoo.com" },
+];
 
 export default function ContactPage() {
   const [form, setForm] = useState(initialForm);
@@ -38,40 +50,54 @@ export default function ContactPage() {
 
   return (
     <>
+      <PageHero
+        label="যোগাযোগ"
+        title="মতবিনিময় ও পরামর্শ"
+        description="গ্রন্থ, প্রবন্ধ বা যেকোনো ভাবনা নিয়ে আপনার মতামত, সমালোচনা ও জিজ্ঞাসা জানাতে পারেন।"
+      />
+
       <section className="section contact-section">
         <div className="contact-intro">
-          <h2 className="section-title">মতবিনিময় ও পরামর্শের জন্য স্বাগতম</h2>
           <p>
-            আমার সংকলিত গ্রন্থসমূহ, প্রবন্ধ ও ভাবনাধর্মী যেকোনো বিষয়ে আপনার সুচিন্তিত মতামত, গঠনমূলক সমালোচনা,
-            কিংবা জিজ্ঞাসা থাকলে নিঃসংকোচে যোগাযোগ করতে পারেন। পাঠকের ভাবনা ও
-            প্রতিক্রিয়াই আমার আগামী দিনের পথচলা ও সত্যানুসন্ধানের মূল অনুপ্রেরণা।
+            পাঠকের ভাবনা ও প্রতিক্রিয়াই আমার আগামী দিনের পথচলা ও সত্যানুসন্ধানের
+            মূল অনুপ্রেরণা। নিচের ঠিকানায় সরাসরি যোগাযোগ করতে পারেন, অথবা পাশের
+            ফরমে বার্তা পাঠাতে পারেন।
           </p>
         </div>
 
         <div className="contact-layout">
           <div className="contact-info">
-            <div className="info-card">
+            <div className="info-card contact-card">
               <h3>সরাসরি যোগাযোগের মাধ্যম</h3>
               <ul className="contact-list">
                 <li>
                   <span>সংকলক</span>
-                  কৃষিবিদ মোহাম্মদ রফিকুল ইসলাম
+                  {site.name}
                 </li>
                 <li>
                   <span>ইমেইল</span>
-                  <a href="mailto:mohammadrafiqulislam@gmail.com">
-                    mohammadrafiqulislam@gmail.com
-                  </a>
-                  , <a href="mailto:riqulislam@yahoo.com">riqulislam@yahoo.com</a>
+                  <div className="contact-links">
+                    {emails.map((item) => (
+                      <a key={item.href} href={item.href}>
+                        {item.display}
+                      </a>
+                    ))}
+                  </div>
                 </li>
                 <li>
                   <span>মোবাইল / হোয়াটসঅ্যাপ</span>
-                  <a href="tel:+8801734400051">+৮৮০১৭৩৪৪০০০৫১</a>,{" "}
-                  <a href="tel:+8801568746410">+৮৮০১৫৬৮৭৪৬৪১০</a>
+                  <div className="contact-links contact-phones">
+                    {phones.map((item) => (
+                      <a key={item.href} href={item.href}>
+                        {item.display}
+                      </a>
+                    ))}
+                  </div>
                 </li>
                 <li>
                   <span>বর্তমান অবস্থান</span>
-                  পবিত্র সুপার মার্কেট, দরিচার আনি বাজার, মুক্তাগাছা, ময়মনসিংহ, বাংলাদেশ।
+                  পবিত্র সুপার মার্কেট, দরিচার আনি বাজার, মুক্তাগাছা, ময়মনসিংহ,
+                  বাংলাদেশ।
                 </li>
                 <li>
                   <span>স্থায়ী নিবাস</span>
@@ -79,7 +105,8 @@ export default function ContactPage() {
                 </li>
               </ul>
             </div>
-            <div className="info-card">
+
+            <div className="info-card contact-card">
               <h3>সামাজিক যোগাযোগ মাধ্যম</h3>
               <p>
                 নিয়মিত লেখা, প্রবন্ধের অংশবিশেষ এবং নতুন প্রকাশনার আপডেট পেতে
@@ -91,7 +118,7 @@ export default function ContactPage() {
                   Rafiqul Islam
                 </li>
                 <li>
-                  <span>লিংকডইন</span>
+                  <span>ওয়েবসাইট</span>
                   <a
                     href="https://www.kbdmrafiqulislam.com"
                     target="_blank"
@@ -156,7 +183,7 @@ export default function ContactPage() {
                     placeholder="বার্তার বিষয়"
                   />
                 </div>
-                <div className="form-group">
+                <div className="form-group form-group-grow">
                   <label htmlFor="message">বার্তা</label>
                   <textarea
                     id="message"
@@ -171,9 +198,8 @@ export default function ContactPage() {
                   বার্তা পাঠান
                 </button>
                 <p className="form-note">
-                  যেকোনো পরামর্শ, বই সংগ্রহ বা সত্যানুসন্ধান সংক্রান্ত আলোচনার
-                  জন্য নিচের ফরমটি পূরণ করে বার্তা পাঠাতে পারেন। আমি যত দ্রুত
-                  সম্ভব আপনার সাথে যোগাযোগ করার চেষ্টা করব।
+                  বই সংগ্রহ বা সত্যানুসন্ধান সংক্রান্ত আলোচনার জন্য বার্তা পাঠাতে
+                  পারেন। আমি যত দ্রুত সম্ভব যোগাযোগ করার চেষ্টা করব।
                 </p>
               </form>
             )}
