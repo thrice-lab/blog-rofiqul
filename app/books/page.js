@@ -1,6 +1,5 @@
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
-import CallToAction from "@/components/CallToAction";
 
 const books = [
   {
@@ -78,7 +77,6 @@ export default function BooksPage() {
         </div>
       </section>
 
-      <CallToAction />
     </>
   );
 }

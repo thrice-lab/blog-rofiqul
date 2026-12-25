@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import PageHero from "@/components/PageHero";
-import CallToAction from "@/components/CallToAction";
 
 const tabs = [
   {
@@ -120,7 +119,6 @@ export default function MultimediaPage() {
         </div>
       </section>
 
-      <CallToAction />
     </>
   );
 }
