@@ -44,18 +44,25 @@ export default function AboutPage() {
       />
 
       <section className="section">
-        <div className="prose">
-          <p>
-            <strong>কৃষিবিদ মোহাম্মদ রফিকুল ইসলাম</strong>
-            <br />
-            - মুক্তচিন্তক, সত্যসন্ধানী ও সংকলক
-          </p>
-        
+        <div className="about-profile">
+          <div className="about-photo">
+            <img
+              src="/about/profile.jpeg"
+              alt="কৃষিবিদ মোহাম্মদ রফিকুল ইসলাম"
+            />
+          </div>
+          <div className="about-profile-text">
+            <p className="about-eyebrow">সংকলক</p>
+            <p className="about-name">কৃষিবিদ মোহাম্মদ রফিকুল ইসলাম</p>
+            <p className="about-role">মুক্তচিন্তক, সত্যসন্ধানী ও সংকলক</p>
+          </div>
+        </div>
 
+        <div className="prose">
           <h2>জন্ম, পারিবারিক ও শিক্ষাগত পটভূমি</h2>
           <p>
             কৃষিবিদ মোহাম্মদ রফিকুল ইসলাম নেত্রকোনা জেলার মোহনগঞ্জ উপজেলার অন্তর্গত
-            বরণকা গ্রামে জন্মগ্রহণ করেন।
+            বরুংকা গ্রামে জন্মগ্রহণ করেন।
           </p>
           <p>
             তিনি দেশের অন্যতম শ্রেষ্ঠ বিদ্যাপীঠ বাংলাদেশ কৃষি বিশ্ববিদ্যালয়

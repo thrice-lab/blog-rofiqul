@@ -1,16 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageHero from "@/components/PageHero";
-import { essays } from "@/data/essays";
+import { getEssay } from "@/lib/store";
 import { site } from "@/data/site";
-
-export function generateStaticParams() {
-  return essays.map((essay) => ({ slug: essay.slug }));
-}
 
 export default async function EssayPage({ params }) {
   const { slug } = await params;
-  const essay = essays.find((item) => item.slug === slug);
+  const essay = await getEssay(slug);
 
   if (!essay) {
     notFound();

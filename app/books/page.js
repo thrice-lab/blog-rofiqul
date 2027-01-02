@@ -1,10 +1,12 @@
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import BookCard from "@/components/BookCard";
-import { books } from "@/data/books";
+import { getBooks } from "@/lib/store";
 import { site } from "@/data/site";
 
-export default function BooksPage() {
+export default async function BooksPage() {
+  const books = await getBooks();
+
   return (
     <>
       <PageHero label="গ্রন্থসমূহ" title="সংকলিত গ্রন্থসমূহ" author={site.name} />

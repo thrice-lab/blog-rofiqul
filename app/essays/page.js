@@ -1,6 +1,6 @@
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
-import { essays } from "@/data/essays";
+import { getEssays } from "@/lib/store";
 import { site } from "@/data/site";
 
 const bnDigits = "০১২৩৪৫৬৭৮৯";
@@ -11,7 +11,9 @@ function toBnNumber(value) {
     .replace(/\d/g, (digit) => bnDigits[digit]);
 }
 
-export default function EssaysPage() {
+export default async function EssaysPage() {
+  const essays = await getEssays();
+
   return (
     <>
       <PageHero label="লেখা ও ভাবনা" title="প্রবন্ধ ও ভাবনা" author={site.name} />

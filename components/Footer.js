@@ -16,6 +16,9 @@ export default function Footer() {
           ))}
         </div>
         <div className="footer-copy">{site.copyright}</div>
+        <div className="footer-admin">
+          <Link href="/admin">অ্যাডমিন</Link>
+        </div>
       </div>
     </footer>
   );

@@ -8,12 +8,12 @@ const initialForm = { name: "", email: "", subject: "", message: "" };
 
 const phones = [
   { display: "+৮৮০ ১৭৩৪-৪০০০৫১", href: "tel:+8801734400051" },
-  { display: "+৮৮০ ১৫৬৮-৭৪৬৪১০", href: "tel:+8801568746410" },
+  { display: "+৮৮০ ১৫৬৮-৭৪৬৪১৩", href: "tel:+8801568746413" },
 ];
 
 const emails = [
-  { display: "mohammadrafiqulislam@gmail.com", href: "mailto:mohammadrafiqulislam@gmail.com" },
-  { display: "riqulislam@yahoo.com", href: "mailto:riqulislam@yahoo.com" },
+  { display: "mohammadrafiquli15@gmail.com", href: "mailto:mohammadrafiquli15@gmail.com" },
+  { display: "rfqulislam@yahoo.com", href: "mailto:rfqulislam@yahoo.com" },
 ];
 
 export default function ContactPage() {

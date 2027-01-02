@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { site } from "@/data/site";
-import { essays } from "@/data/essays";
-import { books } from "@/data/books";
+import { getBooks, getEssays } from "@/lib/store";
 
 const bnDigits = "০১২৩৪৫৬৭৮৯";
 
@@ -20,7 +19,9 @@ function shortSummary(text) {
   return `${clipped.slice(0, space > 60 ? space : 110)}…`;
 }
 
-export default function HomePage() {
+export default async function HomePage() {
+  const [books, essays] = await Promise.all([getBooks(), getEssays()]);
+
   return (
     <>
       <section className="hero">
@@ -127,7 +128,7 @@ export default function HomePage() {
             ব্র্যাক আফগানিস্থান ও ওয়ার্ল্ড ভিশন বাংলাদেশের সাথে দীর্ঘদিন তৃণমূল
             মানুষের জন্য কাজ করার অভিজ্ঞতা আমার দৃষ্টিভঙ্গিকে সমৃদ্ধ করেছে।
             পেশাগত দায়িত্ব থেকে অব্যাহতি নেওয়ার পর আমি সমাজ, দর্শন ও মানবিক
-            মূল্যবোধ নিয়ে মুক্তচিন্তা, গবেষণা এবং সংকলনের কাজ করছি।
+            মূল্যবোধ নিয়ে মুক্তচিন্তা, সত্যসন্ধান এবং সংকলনের কাজ করছি।
           </p>
           <Link href="/about" className="link-arrow">
             বিস্তারিত পড়ুন →
